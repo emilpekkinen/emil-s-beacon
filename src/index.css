@@ -38,6 +38,14 @@
 
     --ascii-color: 0 0% 88%;
 
+    /* Chart colours (health dashboard). Light and dark are separately chosen steps. */
+    --viz-1: #257de0;
+    --viz-2: #f47230;
+    --viz-3: #00b894;
+    --viz-grid: #e7e7e7;
+    --viz-axis: #c2c2c2;
+    --viz-ink-2: #666666;
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 0 0% 26%;
     --sidebar-primary: 0 0% 10%;
@@ -57,6 +65,13 @@
 
     --popover: 0 0% 7%;
     --popover-foreground: 0 0% 95%;
+
+    --viz-1: #338ced;
+    --viz-2: #e76624;
+    --viz-3: #00a888;
+    --viz-grid: #303030;
+    --viz-axis: #474747;
+    --viz-ink-2: #9c9c9c;
 
     --primary: 0 0% 95%;
     --primary-foreground: 0 0% 9%;

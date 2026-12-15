@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/mcp", "destination": "/api" },
+    { "source": "/.well-known/oauth-protected-resource", "destination": "/api" },
+    { "source": "/.well-known/oauth-protected-resource/(.*)", "destination": "/api" },
+    { "source": "/.well-known/oauth-authorization-server", "destination": "/api" },
+    { "source": "/.well-known/oauth-authorization-server/(.*)", "destination": "/api" },
+    { "source": "/.well-known/openid-configuration", "destination": "/api" },
+    { "source": "/.well-known/openid-configuration/(.*)", "destination": "/api" },
+    { "source": "/health", "destination": "/index.html" },
+    { "source": "/health/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/health(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}
