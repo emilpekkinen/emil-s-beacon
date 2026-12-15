@@ -38,6 +38,9 @@ const WORDS = [
 const SPINNER_FRAMES = ["·", "✢", "✳", "✶", "✻", "✽", "✻", "✶", "✳", "✢"];
 const SPINNER_INTERVAL_MS = 120;
 const WORD_INTERVAL_MS = 2200;
+// Spinner (2ch) + gap (1ch) + a typical word with its ellipsis, so the line
+// looks centered under the name for most words.
+const BOX_WIDTH_CH = 3 + 11;
 
 const randomIndex = (exclude = -1) => {
   let next = Math.floor(Math.random() * WORDS.length);
@@ -45,12 +48,7 @@ const randomIndex = (exclude = -1) => {
   return next;
 };
 
-interface LoadingTitleProps {
-  /** Read by screen readers and search engines in place of the animation. */
-  label: string;
-}
-
-const LoadingTitle = ({ label }: LoadingTitleProps) => {
+const LoadingTagline = () => {
   const [wordIndex, setWordIndex] = useState(() => randomIndex());
   const [frame, setFrame] = useState(0);
 
@@ -73,18 +71,20 @@ const LoadingTitle = ({ label }: LoadingTitleProps) => {
   }, []);
 
   return (
-    <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground whitespace-nowrap">
-      <span className="sr-only">{label}</span>
-      <span aria-hidden="true" className="inline-flex items-baseline justify-center">
-        <span className="inline-block w-[1.5ch] text-center text-primary">
-          {SPINNER_FRAMES[frame]}
-        </span>
-        <span key={wordIndex} className="ml-2 inline-block animate-fade-in">
+    <p
+      aria-hidden="true"
+      className="flex justify-center text-muted-foreground text-sm sm:text-base whitespace-nowrap"
+    >
+      {/* Fixed-width, left-aligned box: the spinner and the word's first letter
+          never move, whatever the word's length. Long words overflow to the right. */}
+      <span className="flex items-baseline text-left" style={{ width: BOX_WIDTH_CH + "ch" }}>
+        <span className="inline-block w-[2ch] shrink-0 text-center">{SPINNER_FRAMES[frame]}</span>
+        <span key={wordIndex} className="ml-[1ch] inline-block animate-word-in">
           {WORDS[wordIndex]}…
         </span>
       </span>
-    </h1>
+    </p>
   );
 };
 
-export default LoadingTitle;
+export default LoadingTagline;

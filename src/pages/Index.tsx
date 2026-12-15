@@ -5,7 +5,7 @@ import profileImage from "@/assets/emil-profile.jpeg";
 import AsciiFlame from "@/components/AsciiFlame";
 import ThemeToggle from "@/components/ThemeToggle";
 import BurgerMenu from "@/components/BurgerMenu";
-import LoadingTitle from "@/components/LoadingTitle";
+import LoadingTagline from "@/components/LoadingTagline";
 import PortfolioSection from "@/components/PortfolioSection";
 
 const Index = () => {
@@ -33,10 +33,10 @@ const Index = () => {
           </div>
 
           <div className="text-center space-y-3">
-            <LoadingTitle label="Emil Pekkinen" />
-            <p className="text-muted-foreground text-sm sm:text-base max-w-lg">
-              Leading the global hackathon revolution.
-            </p>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+              Emil Pekkinen
+            </h1>
+            <LoadingTagline />
           </div>
 
           <div className="flex flex-wrap justify-center gap-3">
