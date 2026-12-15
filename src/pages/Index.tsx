@@ -1,10 +1,11 @@
 import { useRef } from "react";
-import { Github, Linkedin, Calendar } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profileImage from "@/assets/emil-profile.jpeg";
 import AsciiFlame from "@/components/AsciiFlame";
 import ThemeToggle from "@/components/ThemeToggle";
 import BurgerMenu from "@/components/BurgerMenu";
+import LoadingTitle from "@/components/LoadingTitle";
 import PortfolioSection from "@/components/PortfolioSection";
 
 const Index = () => {
@@ -32,9 +33,7 @@ const Index = () => {
           </div>
 
           <div className="text-center space-y-3">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-              Emil Pekkinen
-            </h1>
+            <LoadingTitle label="Emil Pekkinen" />
             <p className="text-muted-foreground text-sm sm:text-base max-w-lg">
               Leading the global hackathon revolution.
             </p>
@@ -63,16 +62,6 @@ const Index = () => {
               </a>
             </Button>
 
-            <Button variant="outline" size="lg" asChild>
-              <a
-                href="https://cal.com/emil-pekkinen"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Calendar className="mr-2 h-4 w-4" />
-                Book a call
-              </a>
-            </Button>
           </div>
 
           {/* Scroll hint */}
